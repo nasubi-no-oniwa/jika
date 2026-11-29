@@ -1,0 +1,29 @@
+{
+  "c": {
+    ".read": true,
+    ".write": true,
+    ".validate": "newData.isNumber() && ((data.exists() && newData.val() === data.val() + 1) || (!data.exists() && newData.val() === 1))"
+  },
+  "n": {
+    ".read": true,
+    ".indexOn": [
+      "b"
+    ],
+    "$h": {
+      ".write": "!data.exists() && newData.exists()",
+      ".validate": "$h.matches(/^[a-z0-9]{14}$/) && newData.hasChildren(['n','b','ts'])",
+      "n": {
+        ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+      },
+      "b": {
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9000000000000000 && newData.val() % 1 === 0"
+      },
+      "ts": {
+        ".validate": "newData.isNumber() && newData.val() <= now"
+      },
+      "$other": {
+        ".validate": false
+      }
+    }
+  }
+}
