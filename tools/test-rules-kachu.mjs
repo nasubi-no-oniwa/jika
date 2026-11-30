@@ -10,7 +10,8 @@ try {
   r = await req('PUT', 'n/' + id + '.json', rec(50)); chk('記録を載せられる', r.s === 200, r);
   r = await req('PUT', 'n/' + id + '.json', rec(80)); chk('伸びた記録で上書きできる', r.s === 200, r);
   r = await req('PUT', 'n/' + id + '.json', rec(60)); chk('伸びていない記録では上書きできない', r.s !== 200, r);
-  r = await req('PUT', 'n/' + id + '/k.json', 999999); chk('数だけの書きかえはできない', r.s !== 200, r);
+  r = await req('PUT', 'n/' + id + '/k.json', 3); chk('数だけを小さく書きかえることはできない', r.s !== 200, r);
+  r = await req('PUT', 'n/' + id + '/n.json', 'べつの名前'); chk('数が伸びていないのに名前だけ書きかえることはできない', r.s !== 200, r);
   r = await req('DELETE', 'n/' + id + '.json'); chk('記録は消せない', r.s !== 200, r);
   r = await req('PUT', 'n/zzzztest000002.json', rec(1.5)); chk('小数は載せられない', r.s !== 200, r);
   r = await req('PUT', 'n/zzzztest000002.json', rec(99999999)); chk('大きすぎる数は載せられない', r.s !== 200, r);
