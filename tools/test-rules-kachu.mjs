@@ -26,11 +26,14 @@ try {
   r = await req('PUT', 'n/zzzztest000002.json', rec(5, { b: '<script>' })); chk('技の中身に変な文字は入れられない', r.s !== 200, r);
   r = await req('PUT', 'n/zzzztest000002.json', rec(5, { z: 1 })); chk('よけいな中身は入れられない', r.s !== 200, r);
   r = await req('PUT', 'n/short.json', rec(5)); chk('番号の形がちがうと載せられない', r.s !== 200, r);
+  r = await req('PUT', 'd/' + id + '.json', rec(7, { d: 900 })); chk('ダメージの表に載せられる', r.s === 200, r);
+  r = await req('PUT', 'd/' + id + '.json', rec(7, { d: 800 })); chk('ダメージが伸びていないと上書きできない', r.s !== 200, r);
+  r = await req('PUT', 'd/zzzztest000003.json', rec(7, { d: 999999999 })); chk('ありえないダメージは載せられない', r.s !== 200, r);
   r = await req('PUT', 't/20260101/' + id + '.json', rec(7)); chk('その日の表に載せられる', r.s === 200, r);
   r = await req('PUT', 't/abc/' + id + '.json', rec(7)); chk('日付の形がちがうと載せられない', r.s !== 200, r);
   r = await req('GET', 'n.json?orderBy="k"&limitToLast=5'); chk('多い順に読める', r.s === 200, r);
   r = await req('GET', 't/20260101.json?orderBy="k"&limitToLast=5'); chk('その日の表を多い順に読める', r.s === 200, r);
 } catch (e) { chk('試している途中で止まった', false, String(e)); }
-try { const tk = await token(); for (const p of ['/kachu/n/' + id, '/kachu/t/20260101', '/kachu/r/' + id, '/kachu/n/zzzztest000003', '/kachu/n/zzzztest000004']) await api('DELETE', p + '.json', undefined, tk); out.push('試したデータを消しました'); } catch (e) { chk('試したデータを消せなかった', false, String(e)); }
+try { const tk = await token(); for (const p of ['/kachu/n/' + id, '/kachu/t/20260101', '/kachu/r/' + id, '/kachu/d/' + id, '/kachu/n/zzzztest000003', '/kachu/n/zzzztest000004']) await api('DELETE', p + '.json', undefined, tk); out.push('試したデータを消しました'); } catch (e) { chk('試したデータを消せなかった', false, String(e)); }
 console.log((bad ? '::error::' : '::notice::') + out.join(' ／ '));
 if (bad) process.exit(1);

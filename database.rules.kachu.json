@@ -81,5 +81,42 @@
         ".validate": false
       }
     }
+  },
+  "d": {
+    ".read": true,
+    ".indexOn": [
+      "d"
+    ],
+    "$h": {
+      ".write": "newData.exists() && (!data.exists() || newData.child('d').val() > data.child('d').val())",
+      ".validate": "$h.matches(/^[a-z0-9]{14}$/) && newData.hasChildren(['n','d','k','s','lv','g','b','at']) && newData.child('d').val() <= (330 + 22 * (1 + newData.child('s').val() / 45)) * 800 * (1 + newData.child('s').val() / 120) * (1 + newData.child('s').val() / 300) && newData.child('k').val() <= (newData.child('s').val() + newData.child('s').val() * newData.child('s').val() / 90) * 2.3 + newData.child('s').val() / 10 + 100 && newData.child('lv').val() * newData.child('lv').val() * newData.child('lv').val() <= newData.child('k').val() * 700 + 1000 && (now < 1796036400000 || root.child('kachu/r/' + $h + '/st').exists() && root.child('kachu/r/' + $h + '/st').val() <= now - newData.child('s').val() * 1000 + 5000)",
+      "n": {
+        ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+      },
+      "k": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 10000000 && newData.val() % 1 === 0"
+      },
+      "s": {
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 7200 && newData.val() % 1 === 0"
+      },
+      "lv": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0"
+      },
+      "g": {
+        ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+      },
+      "b": {
+        ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 1500 && newData.val().matches(/^[A-Za-z0-9_-]+$/)"
+      },
+      "at": {
+        ".validate": "newData.isNumber() && newData.val() === now"
+      },
+      "$other": {
+        ".validate": false
+      },
+      "d": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000000000 && newData.val() % 1 === 0"
+      }
+    }
   }
 }
