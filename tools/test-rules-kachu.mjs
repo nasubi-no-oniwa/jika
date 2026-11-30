@@ -12,6 +12,7 @@ try {
   r = await req('PUT', 'n/' + id + '.json', rec(50)); chk('記録を載せられる', r.s === 200, r);
   r = await req('PUT', 'n/zzzztest000003.json', rec(5000)); chk('時間のわりに多すぎる数は載せられない', r.s !== 200, r);
   r = await req('PUT', 'n/zzzztest000003.json', rec(5, { lv: 500 })); chk('倒した数のわりに高すぎるレベルは載せられない', r.s !== 200, r);
+  r = await req('PUT', 'n/zzzztest000003.json', rec(5, { at: 1000 })); chk('記録の時刻をごまかせない', r.s !== 200, r);
   r = await req('PUT', 'n/zzzztest000003.json', rec(5, { s: 9000 })); chk('長すぎる時間は載せられない', r.s !== 200, r);
   if (Date.now() >= 1796036400000) { r = await req('PUT', 'n/zzzztest000003.json', rec(5, { s: 60 })); chk('走り始めより長い時間は載せられない', r.s !== 200, r); r = await req('PUT', 'n/zzzztest000004.json', rec(5)); chk('走り始めの時刻がない記録は載せられない', r.s !== 200, r); }
   r = await req('PUT', 'n/' + id + '.json', rec(80)); chk('伸びた記録で上書きできる', r.s === 200, r);
