@@ -1,0 +1,73 @@
+{
+  "n": {
+    ".read": true,
+    ".indexOn": [
+      "k"
+    ],
+    "$h": {
+      ".write": "newData.exists() && (!data.exists() || newData.child('k').val() > data.child('k').val())",
+      ".validate": "$h.matches(/^[a-z0-9]{14}$/) && newData.hasChildren(['n','k','s','lv','g','b','at'])",
+      "n": {
+        ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+      },
+      "k": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 10000000 && newData.val() % 1 === 0"
+      },
+      "s": {
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 86400 && newData.val() % 1 === 0"
+      },
+      "lv": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0"
+      },
+      "g": {
+        ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+      },
+      "b": {
+        ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 1500 && newData.val().matches(/^[A-Za-z0-9_-]+$/)"
+      },
+      "at": {
+        ".validate": "newData.isNumber() && newData.val() <= now"
+      },
+      "$other": {
+        ".validate": false
+      }
+    }
+  },
+  "t": {
+    "$day": {
+      ".read": true,
+      ".indexOn": [
+        "k"
+      ],
+      ".validate": "$day.matches(/^20[0-9]{6}$/)",
+      "$h": {
+        ".write": "newData.exists() && (!data.exists() || newData.child('k').val() > data.child('k').val())",
+        ".validate": "$h.matches(/^[a-z0-9]{14}$/) && newData.hasChildren(['n','k','s','lv','g','b','at'])",
+        "n": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+        },
+        "k": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 10000000 && newData.val() % 1 === 0"
+        },
+        "s": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 86400 && newData.val() % 1 === 0"
+        },
+        "lv": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0"
+        },
+        "g": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+        },
+        "b": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 1500 && newData.val().matches(/^[A-Za-z0-9_-]+$/)"
+        },
+        "at": {
+          ".validate": "newData.isNumber() && newData.val() <= now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
