@@ -89,7 +89,7 @@
     ],
     "$h": {
       ".write": "newData.exists() && (!data.exists() || newData.child('d').val() > data.child('d').val())",
-      ".validate": "$h.matches(/^[a-z0-9]{14}$/) && newData.hasChildren(['n','d','k','s','lv','g','b','at']) && newData.child('d').val() <= (330 + 22 * (1 + newData.child('s').val() / 45)) * 800 * (1 + newData.child('s').val() / 120) * (1 + newData.child('s').val() / 300) && newData.child('k').val() <= (newData.child('s').val() + newData.child('s').val() * newData.child('s').val() / 90) * 2.3 + newData.child('s').val() / 10 + 100 && newData.child('lv').val() * newData.child('lv').val() * newData.child('lv').val() <= newData.child('k').val() * 700 + 1000 && (now < 1796036400000 || root.child('kachu/r/' + $h + '/st').exists() && root.child('kachu/r/' + $h + '/st').val() <= now - newData.child('s').val() * 1000 + 5000)",
+      ".validate": "$h.matches(/^[a-z0-9]{14}$/) && newData.hasChildren(['n','d','k','s','lv','g','b','at']) && (newData.child('s').val() > 900 || newData.child('d').val() <= (330 + 22 * (1 + newData.child('s').val() / 45)) * 800 * (1 + newData.child('s').val() / 120) * (1 + newData.child('s').val() / 300)) && newData.child('k').val() <= (newData.child('s').val() + newData.child('s').val() * newData.child('s').val() / 90) * 2.3 + newData.child('s').val() / 10 + 100 && newData.child('lv').val() * newData.child('lv').val() * newData.child('lv').val() <= newData.child('k').val() * 700 + 1000 && (now < 1796036400000 || root.child('kachu/r/' + $h + '/st').exists() && root.child('kachu/r/' + $h + '/st').val() <= now - newData.child('s').val() * 1000 + 5000)",
       "n": {
         ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
       },
