@@ -1,0 +1,30 @@
+{
+  "r": {
+    ".read": true,
+    ".indexOn": [
+      "d"
+    ],
+    "$id": {
+      ".write": "newData.exists() && (!data.exists() || (newData.child('d').val() > data.child('d').val() && newData.child('ts').val() > data.child('ts').val() + 10000))",
+      ".validate": "$id.matches(/^[a-z0-9]{14}$/) && newData.hasChildren(['n','d','p','w','ts'])",
+      "n": {
+        ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+      },
+      "d": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000 && newData.val() % 1 === 0"
+      },
+      "p": {
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000 && newData.val() % 1 === 0"
+      },
+      "w": {
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5 && newData.val() % 1 === 0"
+      },
+      "ts": {
+        ".validate": "newData.isNumber() && newData.val() <= now"
+      },
+      "$other": {
+        ".validate": false
+      }
+    }
+  }
+}
