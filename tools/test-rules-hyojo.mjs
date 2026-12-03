@@ -1,6 +1,6 @@
-// グランド・ティー・アラウンドのランキングのルールが思ったとおりに動くかを、遊ぶ人と同じ立場（鍵なし）で試す。試したデータは最後に管理者として消す
+// 氷上の指名手配のランキングのルールが思ったとおりに動くかを、遊ぶ人と同じ立場（鍵なし）で試す。試したデータは最後に管理者として消す
 import { token, api, DBURL } from './fb.mjs';
-const B = DBURL + '/tee/';
+const B = DBURL + '/hyojo/';
 const req = async (m, p, body) => { const r = await fetch(B + p, { method: m, headers: { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) }); return { s: r.status, t: (await r.text()).slice(0, 160) }; };
 const out = []; let bad = 0;
 const chk = (name, cond, info) => { out.push((cond ? 'OK ' : 'NG ') + name + (cond ? '' : ' ' + JSON.stringify(info))); if (!cond) bad++; };
@@ -20,6 +20,6 @@ try {
   r = await req('PUT', 'r/short.json', rec()); chk('番号の形がちがうと載せられない', r.s !== 200, r);
   r = await req('GET', 'r.json?orderBy="d"&limitToLast=3'); chk('距離の順に読める', r.s === 200, r);
 } catch (e) { chk('試している途中で止まった', false, String(e)); }
-try { const tk = await token(); for (const p of ['/tee/r/' + id, '/tee/r/zzzztest000002']) await api('DELETE', p + '.json', undefined, tk); out.push('試したデータを消しました'); } catch (e) { chk('試したデータを消せなかった', false, String(e)); }
+try { const tk = await token(); for (const p of ['/hyojo/r/' + id, '/hyojo/r/zzzztest000002']) await api('DELETE', p + '.json', undefined, tk); out.push('試したデータを消しました'); } catch (e) { chk('試したデータを消せなかった', false, String(e)); }
 console.log((bad ? '::error::' : '::notice::') + out.join(' ／ '));
 if (bad) process.exit(1);

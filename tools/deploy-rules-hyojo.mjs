@@ -1,4 +1,4 @@
-// いま sakasama-drop に入っているルールを読み、tee（グランド・ティー・アラウンド）の部分だけを差しかえて戻す（ほかのゲームの部分はそのまま）（鍵を登録したあとの反映）
+// いま sakasama-drop に入っているルールを読み、hyojo（氷上の指名手配）の部分だけを差しかえて戻す（ほかのゲームの部分はそのまま）（鍵を登録したあとの反映）
 import fs from 'fs';
 import { token, api } from './fb.mjs';
 // ルールの文字から // と /* */ のコメントを取る（文字列の中はさわらない）
@@ -22,12 +22,12 @@ if (!obj || !obj.rules || typeof obj.rules !== 'object') throw new Error('いま
 const keys = Object.keys(obj.rules);
 console.log('いまのルール：', keys.length, '個の場所', keys.join(' '));
 fs.writeFileSync(process.env.RUNNER_TEMP + '/before.json', cur);
-const hj = JSON.parse(fs.readFileSync('database.rules.tee.json', 'utf8'));
-const had = 'tee' in obj.rules;
-obj.rules.tee = hj;
+const hj = JSON.parse(fs.readFileSync('database.rules.hyojo.json', 'utf8'));
+const had = 'hyojo' in obj.rules, hadOld = 'tee' in obj.rules; delete obj.rules.tee; // 前の仮の名前の場所は消す
+obj.rules.hyojo = hj;
 await api('PUT', '/.settings/rules.json', JSON.stringify(obj, null, 2), tk);
 const at = await api('GET', '/.settings/rules.json', undefined, tk);
 let after; try { after = JSON.parse(at); } catch (e) { after = JSON.parse(strip(at)); }
-const ok = Object.keys(after.rules).length === keys.length + (had ? 0 : 1) && JSON.stringify(after.rules.tee) === JSON.stringify(hj);
-console.log(ok ? '反映しました（tee を' + (had ? '差しかえ' : '追加') + '）' : '反映のあとの確認が合いません');
+const ok = Object.keys(after.rules).length === keys.length + (had ? 0 : 1) - (hadOld ? 1 : 0) && !('tee' in after.rules) && JSON.stringify(after.rules.hyojo) === JSON.stringify(hj);
+console.log(ok ? '反映しました（hyojo を' + (had ? '差しかえ' : '追加') + '）' : '反映のあとの確認が合いません');
 if (!ok) process.exit(1);
