@@ -1,0 +1,15 @@
+{
+  "c": {
+    ".read": true,
+    ".indexOn": ".value",
+    "$k": {
+      ".write": true,
+      ".validate": "$k.matches(/^[0-9a-f]{4,5}$/) && newData.isNumber() && ((data.exists() && newData.val() === data.val() + 1) || (!data.exists() && newData.val() === 1))"
+    }
+  },
+  "n": {
+    ".read": true,
+    ".write": true,
+    ".validate": "newData.isNumber() && ((data.exists() && newData.val() === data.val() + 1) || (!data.exists() && newData.val() === 1))"
+  }
+}
