@@ -12,3 +12,8 @@
 ゲーム本体は nasubi-site の `watashi` フォルダ（https://nasubi-no-oniwa.com/watashi/）。ルール `database.rules.watashi.json` を上げると、自動で sakasama-drop の `watashi` の部分だけに反映する。
 - 置き場所：`watashi/c/字の番号`（その字が出た人の数。番号は字のコードの16進）、`watashi/n`（これまでの診断の回数）
 - 数は1ずつしか増やせない。減らす・消すことはできない。
+
+## 力を見せつけろ！（sentoryoku）
+ゲーム本体は nasubi-site の `sentoryoku` フォルダ（https://nasubi-no-oniwa.com/sentoryoku/）。ルール `database.rules.sentoryoku.json` を上げると、自動で sakasama-drop の `sentoryoku` の部分だけに反映する。
+- 置き場所：`sentoryoku/n/名前の番号`（はかった名前。n＝名前、b＝戦闘力（2147483648 は計測不可）、ts＝時刻）
+- 名前1つにつき1件。一度載った名前は書きかえも消すこともできない。

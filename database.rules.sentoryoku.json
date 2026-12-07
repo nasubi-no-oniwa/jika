@@ -1,0 +1,24 @@
+{
+  "n": {
+    ".read": true,
+    ".indexOn": [
+      "b"
+    ],
+    "$h": {
+      ".write": "!data.exists() && newData.exists()",
+      ".validate": "$h.matches(/^[a-z0-9]{14}$/) && newData.hasChildren(['n','b','ts'])",
+      "n": {
+        ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+      },
+      "b": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 2147483648 && newData.val() % 1 === 0"
+      },
+      "ts": {
+        ".validate": "newData.isNumber() && newData.val() <= now"
+      },
+      "$other": {
+        ".validate": false
+      }
+    }
+  }
+}
