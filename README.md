@@ -22,3 +22,8 @@
 ゲーム本体は nasubi-site の `kani` フォルダ（https://nasubi-no-oniwa.com/kani/）。ルール `database.rules.kani.json` を上げると、自動で sakasama-drop の `kani` の部分だけに反映する。
 - 置き場所：`kani/r/端末の番号`（n＝名前、g＝重さ×10、t＝身の種類 0かすかす〜5はさみ、s＝見た目の番号、ts＝時刻）、`kani/fuzei`（甲羅酒で風情を楽しんだ回数の合計）
 - ひとり1件。いまより重い記録でしか書きかえられない。身の種類ごとにありえない重さははじく。風情の回数は1ずつしか増やせない。
+
+## プッチンプリンのあれ（pucchin）
+ゲーム本体は nasubi-site の `pucchin` フォルダ（https://nasubi-no-oniwa.com/pucchin/）。ルール `database.rules.pucchin.json` を上げると、自動で sakasama-drop の `pucchin` の部分だけに反映する。
+- 置き場所：`pucchin/p/端末の番号`（始めた時刻。サーバーの時刻しか書けず、だれも読めない）、`pucchin/r/端末の番号`（n＝名前、s＝生きのびた秒数×100、ts＝時刻）、`pucchin/sv/端末の番号`（平らになって生き残った人。1人1回）
+- ひとり1件。いまより長い記録でしか書きかえられない。始めてからの時間より長い秒数ははじく。
