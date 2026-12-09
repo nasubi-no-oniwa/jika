@@ -1,0 +1,34 @@
+{
+  "r": {
+    ".read": true,
+    ".indexOn": [
+      "g"
+    ],
+    "$id": {
+      ".write": "newData.exists() && (!data.exists() || (newData.child('g').val() > data.child('g').val() && newData.child('ts').val() > data.child('ts').val() + 5000))",
+      ".validate": "$id.matches(/^[a-z0-9]{14}$/) && newData.hasChildren(['n','g','t','s','ts']) && ((newData.child('t').val() === 0 && newData.child('g').val() >= 20 && newData.child('g').val() <= 150) || (newData.child('t').val() === 1 && newData.child('g').val() >= 250 && newData.child('g').val() <= 500) || (newData.child('t').val() === 2 && newData.child('g').val() >= 600 && newData.child('g').val() <= 1100) || (newData.child('t').val() === 3 && newData.child('g').val() >= 1500 && newData.child('g').val() <= 4000) || (newData.child('t').val() === 4 && newData.child('g').val() >= 180 && newData.child('g').val() <= 1180) || (newData.child('t').val() === 5 && newData.child('g').val() >= 380 && newData.child('g').val() <= 580))",
+      "n": {
+        ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+      },
+      "g": {
+        ".validate": "newData.isNumber() && newData.val() % 1 === 0"
+      },
+      "t": {
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5 && newData.val() % 1 === 0"
+      },
+      "s": {
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2000000000 && newData.val() % 1 === 0"
+      },
+      "ts": {
+        ".validate": "newData.isNumber() && newData.val() <= now"
+      },
+      "$other": {
+        ".validate": false
+      }
+    }
+  },
+  "fuzei": {
+    ".read": true,
+    ".write": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1))"
+  }
+}

@@ -17,3 +17,8 @@
 ゲーム本体は nasubi-site の `sentoryoku` フォルダ（https://nasubi-no-oniwa.com/sentoryoku/）。ルール `database.rules.sentoryoku.json` を上げると、自動で sakasama-drop の `sentoryoku` の部分だけに反映する。
 - 置き場所：`sentoryoku/n/名前の番号`（はかった名前。n＝名前、b＝戦闘力（2147483648 は計測不可）、ts＝時刻）
 - 名前1つにつき1件。一度載った名前は書きかえも消すこともできない。
+
+## カニの身、詰まってる？（kani）
+ゲーム本体は nasubi-site の `kani` フォルダ（https://nasubi-no-oniwa.com/kani/）。ルール `database.rules.kani.json` を上げると、自動で sakasama-drop の `kani` の部分だけに反映する。
+- 置き場所：`kani/r/端末の番号`（n＝名前、g＝重さ×10、t＝身の種類 0かすかす〜5はさみ、s＝見た目の番号、ts＝時刻）、`kani/fuzei`（甲羅酒で風情を楽しんだ回数の合計）
+- ひとり1件。いまより重い記録でしか書きかえられない。身の種類ごとにありえない重さははじく。風情の回数は1ずつしか増やせない。
