@@ -1,0 +1,34 @@
+{
+  "p": {
+    "$id": {
+      ".read": false,
+      ".write": "$id.matches(/^[a-z0-9]{14}$/)",
+      ".validate": "newData.isNumber() && newData.val() === now"
+    }
+  },
+  "r": {
+    ".read": true,
+    ".indexOn": [
+      "s"
+    ],
+    "$id": {
+      ".write": "newData.exists() && (!data.exists() || ((newData.child('s').val() > data.child('s').val() || (newData.child('s').val() === data.child('s').val() && newData.child('e').val() < data.child('e').val())) && newData.child('ts').val() > data.child('ts').val() + 10000))",
+      ".validate": "$id.matches(/^[a-z0-9]{14}$/) && newData.hasChildren(['n','s','e','ts']) && root.child('mochi/p/' + $id).exists() && newData.child('s').val() * 150 <= newData.child('ts').val() - root.child('mochi/p/' + $id).val() + 3000",
+      "n": {
+        ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+      },
+      "s": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100000 && newData.val() % 1 === 0"
+      },
+      "e": {
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500 && newData.val() % 1 === 0"
+      },
+      "ts": {
+        ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+      },
+      "$other": {
+        ".validate": false
+      }
+    }
+  }
+}

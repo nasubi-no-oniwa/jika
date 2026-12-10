@@ -1,0 +1,33 @@
+// いま sakasama-drop に入っているルールを読み、mochi（餅つかせろ）の部分だけを差しかえて戻す（ほかのゲームの部分はそのまま）（鍵を登録したあとの反映）
+import fs from 'fs';
+import { token, api } from './fb.mjs';
+// ルールの文字から // と /* */ のコメントを取る（文字列の中はさわらない）
+function strip(s) {
+  let o = '', i = 0, q = null;
+  while (i < s.length) {
+    const c = s[i], n = s[i + 1];
+    if (q) { o += c; if (c === '\\') { o += n; i += 2; continue; } if (c === q) q = null; i++; continue; }
+    if (c === '"' || c === "'") { q = c; o += c; i++; continue; }
+    if (c === '/' && n === '/') { while (i < s.length && s[i] !== '\n') i++; continue; }
+    if (c === '/' && n === '*') { i += 2; while (i < s.length && !(s[i] === '*' && s[i + 1] === '/')) i++; i += 2; continue; }
+    o += c; i++;
+  }
+  return o.replace(/,(\s*[}\]])/g, '$1');
+}
+const tk = await token();
+const cur = await api('GET', '/.settings/rules.json', undefined, tk);
+let obj;
+try { obj = JSON.parse(cur); } catch (e) { obj = JSON.parse(strip(cur)); }
+if (!obj || !obj.rules || typeof obj.rules !== 'object') throw new Error('いまのルールが読めませんでした');
+const keys = Object.keys(obj.rules);
+console.log('いまのルール：', keys.length, '個の場所', keys.join(' '));
+fs.writeFileSync(process.env.RUNNER_TEMP + '/before.json', cur);
+const hj = JSON.parse(fs.readFileSync('database.rules.mochi.json', 'utf8'));
+const had = 'mochi' in obj.rules, hadOld = false;
+obj.rules.mochi = hj;
+await api('PUT', '/.settings/rules.json', JSON.stringify(obj, null, 2), tk);
+const at = await api('GET', '/.settings/rules.json', undefined, tk);
+let after; try { after = JSON.parse(at); } catch (e) { after = JSON.parse(strip(at)); }
+const ok = Object.keys(after.rules).length === keys.length + (had ? 0 : 1) - (hadOld ? 1 : 0) && JSON.stringify(after.rules.mochi) === JSON.stringify(hj);
+console.log(ok ? '反映しました（mochi を' + (had ? '差しかえ' : '追加') + '）' : '反映のあとの確認が合いません');
+if (!ok) process.exit(1);
