@@ -20,7 +20,7 @@ try {
   r = await req('DELETE', 'r/' + id + '.json'); chk('消せない', r.s !== 200, r);
   r = await req('PUT', 'r/' + id + '.json', rec({ n: 'あ'.repeat(17) })); chk('長すぎる名前は載せられない', r.s !== 200, r);
   r = await req('PUT', 'r/' + id + '.json', rec({ z: 1 })); chk('よけいな中身は入れられない', r.s !== 200, r);
-  r = await req('PUT', 'r/' + id + '.json', rec({ e: 900 })); chk('ずれが大きすぎる記録は入れられない', r.s !== 200, r);
+  r = await req('PUT', 'r/' + id + '.json', rec({ e: 1200 })); chk('ずれが大きすぎる記録は入れられない', r.s !== 200, r);
   r = await req('PUT', 'r/' + id2 + '.json', rec()); chk('始めていない人は載せられない', r.s !== 200, r);
   r = await req('GET', 'r.json?orderBy="s"&limitToLast=3'); chk('回数の順に読める', r.s === 200, r);
 } catch (e) { chk('試している途中で止まった', false, String(e)); }

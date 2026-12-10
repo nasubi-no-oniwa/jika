@@ -21,7 +21,7 @@
         ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100000 && newData.val() % 1 === 0"
       },
       "e": {
-        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500 && newData.val() % 1 === 0"
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 800 && newData.val() % 1 === 0"
       },
       "ts": {
         ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
