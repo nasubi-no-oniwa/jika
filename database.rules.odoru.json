@@ -1,0 +1,29 @@
+{
+  "q": {
+    "$id": {
+      ".write": "!data.exists() && newData.exists()",
+      ".validate": "$id.matches(/^[a-z0-9]{14}$/) && newData.hasChildren(['u','ts'])",
+      "u": { ".validate": "newData.isString() && newData.val().length >= 8 && newData.val().length <= 300 && newData.val().matches(/^https?:\\/\\/[^\\s]+$/)" },
+      "ts": { ".validate": "newData.isNumber() && newData.val() === now" },
+      "$other": { ".validate": false }
+    }
+  },
+  "st": { ".read": true },
+  "add": { ".read": true },
+  "off": { ".read": true },
+  "key": {
+    ".read": false,
+    ".write": "!data.exists() && newData.isString() && newData.val().matches(/^[a-z0-9]{12,40}$/)"
+  },
+  "adm": {
+    "$k": {
+      ".read": "$k === root.child('odoru/key').val()",
+      "act": {
+        "$id": {
+          ".write": "$k === root.child('odoru/key').val()",
+          ".validate": "$id.matches(/^([a-z0-9]{14}|s_[a-z0-9]{1,10})$/) && newData.isString() && newData.val().matches(/^(ok|ng|off|on)$/)"
+        }
+      }
+    }
+  }
+}

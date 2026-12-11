@@ -1,0 +1,63 @@
+# 踊り出すココロ：リクエスト箱を15分ごとに自動で確かめる（追加・却下・保留）。毎日1回、全サイトが開けるかも確かめる。Claude は使わない
+name: 踊り出すココロ：リクエストの自動チェック
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+    - cron: '7 18 * * *'
+  workflow_dispatch:
+    inputs:
+      daily:
+        description: '全サイトの確認もする'
+        type: boolean
+        default: false
+concurrency:
+  group: odoru-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 日付
+        id: d
+        run: echo "day=$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+      - name: 一覧のキャッシュ（1日1回だけ取りなおす）
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/lists
+          key: odoru-lists-${{ steps.d.outputs.day }}
+      - name: 一覧を取る（成人・ギャンブル・マルウェア・人気サイト上位100万）
+        run: |
+          L="$RUNNER_TEMP/lists"; mkdir -p "$L"; cd "$L"
+          [ -s block.txt ] || curl -sfL --retry 3 -o block.txt https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/gambling-porn/hosts
+          [ -s mal.txt ] || curl -sfL --retry 3 -o mal.txt https://urlhaus.abuse.ch/downloads/hostfile/ || true
+          [ -s tranco.csv ] || { curl -sfL --retry 3 -o t.zip https://tranco-list.eu/top-1m.csv.zip && unzip -o -q t.zip && mv top-1m.csv tranco.csv; rm -f t.zip; }
+          wc -l block.txt mal.txt tranco.csv || true
+      - name: 道具を入れる
+        run: mkdir -p "$RUNNER_TEMP/x" && cd "$RUNNER_TEMP/x" && npm init -y >/dev/null && npm i google-auth-library@9 --silent
+      - name: 鍵を一時ファイルに書く
+        env:
+          SA: ${{ secrets.SAKASAMA_SERVICE_ACCOUNT }}
+        run: printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+      - name: リクエストを確かめる
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
+          BLOCK_HOSTS: ${{ runner.temp }}/lists/block.txt
+          MAL_HOSTS: ${{ runner.temp }}/lists/mal.txt
+          TRANCO: ${{ runner.temp }}/lists/tranco.csv
+        run: node tools/odoru-check.mjs
+      - name: 全サイトを確かめる（毎日1回）
+        if: github.event.schedule == '7 18 * * *' || inputs.daily
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
+          BLOCK_HOSTS: ${{ runner.temp }}/lists/block.txt
+          MAL_HOSTS: ${{ runner.temp }}/lists/mal.txt
+          TRANCO: ${{ runner.temp }}/lists/tranco.csv
+        run: node tools/odoru-check.mjs --daily
+      - name: 鍵を消す
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sa.json"
