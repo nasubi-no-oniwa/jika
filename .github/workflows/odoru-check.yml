@@ -1,6 +1,11 @@
 # 踊り出すココロ：リクエスト箱を15分ごとに自動で確かめる（追加・却下・保留）。毎日1回、全サイトが開けるかも確かめる。Claude は使わない
 name: 踊り出すココロ：リクエストの自動チェック
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/odoru-check.mjs'
+      - '.github/workflows/odoru-check.yml'
   schedule:
     - cron: '*/15 * * * *'
     - cron: '7 18 * * *'
